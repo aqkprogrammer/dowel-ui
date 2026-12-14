@@ -69,6 +69,7 @@ const ILLUSTRATIONS = new Set([
   "eclipse-switch/eclipse-switch.tsx",
   "sleepy-blob-switch/sleepy-blob-switch.tsx",
   "dot-matrix-loader/dot-matrix-loader.tsx",
+  "voice-state/voice-state.tsx",
 ]);
 
 const findings: Finding[] = [];

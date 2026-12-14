@@ -42,6 +42,8 @@ const ALLOWED_INDICATORS = new Set([
   "grid-loader/grid-loader.tsx",
   // An AI thinking pill whose matrix is a loader in the same family.
   "dot-matrix-loader/dot-matrix-loader.tsx",
+  // A voice assistant's state: a frozen "listening" would say it had stopped.
+  "voice-state/voice-state.tsx",
   // UI Moments loaders: each only says "still working", so each slows rather
   // than freezing under reduced motion.
   "arc-breath/arc-breath.tsx",
