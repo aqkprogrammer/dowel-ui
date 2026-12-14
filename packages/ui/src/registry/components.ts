@@ -338,6 +338,7 @@ import { meta as dustDeleteMeta } from "@/components/dust-delete/meta";
 import { meta as pagePeelMeta } from "@/components/page-peel/meta";
 import { meta as heartRateMeta } from "@/components/heart-rate/meta";
 import { meta as bubbleSliderMeta } from "@/components/bubble-slider/meta";
+import { meta as voiceStateMeta } from "@/components/voice-state/meta";
 
 /**
  * Every component in the registry.
@@ -689,6 +690,7 @@ export const componentMetas: ComponentMeta[] = [
   pagePeelMeta,
   heartRateMeta,
   bubbleSliderMeta,
+  voiceStateMeta,
 ];
 
 // This file is the `@dowel-ui/react/registry` entry point, so the block and hook

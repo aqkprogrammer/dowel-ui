@@ -336,6 +336,7 @@ export * from "./components/elastic-slider";
 export * from "./components/align-toggle";
 export * from "./components/morph-blob";
 export * from "./components/bubble-slider";
+export * from "./components/voice-state";
 // model-viewer is not re-exported here: it loads `three`, an optional peer.
 // Import it from "@dowel-ui/react/model-viewer", or install it with the CLI.
 
