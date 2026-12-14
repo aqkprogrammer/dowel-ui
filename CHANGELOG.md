@@ -5,6 +5,31 @@ per-package changelogs, whatever an earlier version of this line claimed.
 
 ## Unreleased
 
+### Added
+
+- **`voice-assistant`**, a Pro block: a whole voice assistant screen built on
+  `voice-state`. An animated stage shows what the assistant is doing, an
+  ordered list marks the step the turn has reached (connect, listen,
+  transcribe, think, speak), the words being said appear as a caption, and the
+  transcript sits beside it as its own landmark. Call controls are mute,
+  interrupt (while it speaks), type instead and end, with a voice picker and a
+  background-noise switch. It opens no microphone: state, level, caption and
+  turns come from your speech stack, and every control reports out through a
+  callback. Muting, a dropped connection and an ended call each change what
+  the stage says as well as what it shows.
+
+- **`voice-state`**, what a voice assistant is doing right now as a glowing
+  animated scene on a dark glass card. Eight states, each its own artwork:
+  `listening` (amber bars), `thinking` (a twisted ribbon loop), `speaking`
+  (woven wave ribbons), `recording` (a red button in a ring of spectrum
+  ticks), `connecting` (a figure of eight run by two sparks), `transcribing`
+  (a dot-matrix waveform writing lines of text), `noise-filter` (specks drawn
+  through a cone into one clean wave) and `sending` (a paper plane). One
+  `role="status"` region, so a change of state is announced once; `level`
+  drives the listening, speaking and recording scenes from a microphone or a
+  speech SDK; a `plain` variant drops the card. Drawn on a canvas that pauses
+  off screen and runs at half speed under reduced motion.
+
 ### Fixed
 
 - **`wheel-picker`** passes axe `scrollable-region-focusable` (WCAG 2.1.1).
@@ -34,22 +59,6 @@ per-package changelogs, whatever an earlier version of this line claimed.
     uses the dark theme's amber instead of the light theme's `#9b5e00`
     (3.76:1 on near-black). If you put `ReactorSwitch readout` on a dark
     surface inside a light theme, add `dark` the same way.
-
-## Unreleased
-
-### Added
-
-- **`voice-state`**, what a voice assistant is doing right now as a glowing
-  animated scene on a dark glass card. Eight states, each its own artwork:
-  `listening` (amber bars), `thinking` (a twisted ribbon loop), `speaking`
-  (woven wave ribbons), `recording` (a red button in a ring of spectrum
-  ticks), `connecting` (a figure of eight run by two sparks), `transcribing`
-  (a dot-matrix waveform writing lines of text), `noise-filter` (specks drawn
-  through a cone into one clean wave) and `sending` (a paper plane). One
-  `role="status"` region, so a change of state is announced once; `level`
-  drives the listening, speaking and recording scenes from a microphone or a
-  speech SDK; a `plain` variant drops the card. Drawn on a canvas that pauses
-  off screen and runs at half speed under reduced motion.
 
 ## 0.17.0
 
