@@ -78,8 +78,8 @@ same three steps on every deployment of this site:
 Locally, `DOWEL_DEV_LICENSE_KEYS=test-key pnpm docs` exercises the same gated
 route without Polar at all, which is the cheaper way to check the CLI's half.
 
-The blocks currently licensed are `crm`, `command-center`, `ai-workspace` and
-`admin-dashboard`. The registry build test names every block that has ever
+The blocks currently licensed are `crm`, `command-center`, `ai-workspace`,
+`admin-dashboard` and `voice-assistant`. The registry build test names every block that has ever
 shipped free and fails the release if one of those changes access.
 
 ### Marking an item as licensed

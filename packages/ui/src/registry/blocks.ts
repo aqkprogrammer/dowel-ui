@@ -59,6 +59,7 @@ import { meta as teamGridMeta } from "@/blocks/team-grid/meta";
 import { meta as testimonialRotatorMeta } from "@/blocks/testimonial-rotator/meta";
 import { meta as testimonialSpotlightMeta } from "@/blocks/testimonial-spotlight/meta";
 import { meta as testimonialStarGridMeta } from "@/blocks/testimonial-star-grid/meta";
+import { meta as voiceAssistantMeta } from "@/blocks/voice-assistant/meta";
 
 /**
  * Every block in the registry.
@@ -129,4 +130,5 @@ export const blockMetas: ComponentMeta[] = [
   testimonialRotatorMeta,
   testimonialSpotlightMeta,
   testimonialStarGridMeta,
+  voiceAssistantMeta,
 ];

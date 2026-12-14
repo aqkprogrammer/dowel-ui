@@ -48,7 +48,7 @@ as you pick, and [per-component quality](https://dowelui.com/quality).
 
 ## What is in it
 
-**339 components** and **59 blocks**, every one keyboard-operable and audited for
+**339 components** and **60 blocks**, every one keyboard-operable and audited for
 contrast in light and dark.
 
 **AI** — Conversation · Message · Response · Prompt Input · Tool Call ·
@@ -149,11 +149,13 @@ rate as lower-is-better, because a dashboard that paints a rising bill green is
 congratulating you on it. `agent-console` puts whatever the run is blocked on
 above the plan and the history, since it is the only part waiting on a person.
 
-The four Pro blocks are whole application surfaces rather than page sections:
+The five Pro blocks are whole application surfaces rather than page sections:
 `crm` is a pipeline with its deals, `command-center` is service health,
 incidents, capacity, logs and a ⌘K palette, `ai-workspace` is a three-column
-AI application with the model's context beside the conversation, and
-`admin-dashboard` is the shell an admin area shares plus its front page. They
+AI application with the model's context beside the conversation,
+`admin-dashboard` is the shell an admin area shares plus its front page, and
+`voice-assistant` is a voice call screen: an animated stage for what the
+assistant is doing, live captions, call controls and the transcript. They
 install with the same command once the CLI is signed in — see
 [Pro](#pro) — and their previews on the site are the real thing.
 
@@ -322,7 +324,7 @@ pointed at them — a plausible invented prop is worse than an obvious gap.
 
 Everything above is MIT and stays that way: an item that has ever been
 installable without a licence never stops being one. Pro is the catalogue of
-whole application surfaces built on top — currently the four blocks above,
+whole application surfaces built on top — currently the five blocks above,
 with more added to the same licence rather than sold separately.
 
 A licence is a key. Sign in once and the install is the same command:

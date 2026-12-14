@@ -15,6 +15,7 @@ import { PreviewControlsCode, PreviewControlsPanel } from "./preview-controls";
 import { CodePanel } from "./site/code-panel";
 import { CosmicLoader } from "./site/cosmic-loader";
 import { FilterChips } from "./site/filter-chips";
+import { StillMarkup } from "./still-markup";
 import { StoryPreview, getStoryNames } from "./story-preview";
 
 /**
@@ -29,7 +30,7 @@ import { StoryPreview, getStoryNames } from "./story-preview";
 function Still({ html, label }: { html: string; label: string }) {
   return (
     <div role="img" aria-label={label}>
-      <div inert dangerouslySetInnerHTML={{ __html: html }} />
+      <StillMarkup html={html} />
     </div>
   );
 }

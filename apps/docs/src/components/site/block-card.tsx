@@ -10,6 +10,7 @@ import { branding } from "~/lib/branding";
 
 import { usePackageRunner } from "../install-command";
 import { LiveStage } from "../live-stage";
+import { StillMarkup } from "../still-markup";
 import { StoryPreview } from "../story-preview";
 
 export interface BlockCardItem {
@@ -68,11 +69,7 @@ export function BlockCard({ block, index = 0 }: { block: BlockCardItem; index?: 
               {block.still ? (
                 // Inert and hidden: the card's text says what this is, and none
                 // of the controls in a still can be used.
-                <div
-                  inert
-                  aria-hidden="true"
-                  dangerouslySetInnerHTML={{ __html: block.still }}
-                />
+                <StillMarkup aria-hidden="true" html={block.still} />
               ) : (
                 <StoryPreview component={block.name} />
               )}

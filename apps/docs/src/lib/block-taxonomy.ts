@@ -78,6 +78,7 @@ const BY_NAME: Record<string, string> = {
   "ai-chat": "ai",
   "ai-dashboard": "ai",
   "ai-workspace": "ai",
+  "voice-assistant": "ai",
   "agent-console": "ai",
   login: "auth",
   signup: "auth",
