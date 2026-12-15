@@ -18,6 +18,9 @@ import { PAINTERS } from "./voice-state-scenes";
 
 // Installed, this file is what `@/components/ui/voice-state` resolves to, so it
 // exports everything the folder's index does: see scripts/audit/installed-imports.ts.
+// These re-exports serve client components only. This file is "use client", so a
+// Server Component that imports VOICE_STATES or VOICE_STATE_LABELS from here gets
+// client references, not values: it should import them from ./voice-state-engine.
 export { VOICE_STATE_LABELS, VOICE_STATES, type VoiceStateKind } from "./voice-state-engine";
 
 /*

@@ -10,6 +10,14 @@ export const TAU = Math.PI * 2;
 export const BOARD_W = 320;
 export const BOARD_H = 130;
 
+/**
+ * Every state, in display order.
+ *
+ * In a Server Component, import it from `@/components/ui/voice-state-engine`
+ * (or `@dowel-ui/react/voice-state`). The installed `voice-state.tsx` is
+ * `"use client"`, so on the server what it re-exports is a client reference,
+ * not the array, and `VOICE_STATES.map` throws at build time.
+ */
 export const VOICE_STATES = [
   "listening",
   "thinking",
@@ -22,7 +30,10 @@ export const VOICE_STATES = [
 ] as const;
 export type VoiceStateKind = (typeof VOICE_STATES)[number];
 
-/** The label each state shows when none is given. */
+/**
+ * The label each state shows when none is given. In a Server Component,
+ * import it from `@/components/ui/voice-state-engine`, as `VOICE_STATES`.
+ */
 export const VOICE_STATE_LABELS: Record<VoiceStateKind, string> = {
   listening: "Listening",
   thinking: "Thinking",

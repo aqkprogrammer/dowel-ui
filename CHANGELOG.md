@@ -3,6 +3,19 @@
 This is the changelog. Releases are cut by hand and recorded here; there are no
 per-package changelogs, whatever an earlier version of this line claimed.
 
+## Unreleased
+
+### Changed
+
+- **`voice-state`** says where to import `VOICE_STATES` and
+  `VOICE_STATE_LABELS` from in a Server Component: from
+  `@/components/ui/voice-state-engine`, not `@/components/ui/voice-state`.
+  The installed `voice-state.tsx` is `"use client"`, so on the server what it
+  re-exports is a client reference rather than the array, and
+  `VOICE_STATES.map(...)` fails the build. Imports in client components are
+  unaffected, as is `@dowel-ui/react/voice-state`. Comments only; no code
+  changed.
+
 ## 0.18.0
 
 ### Added
