@@ -11,8 +11,9 @@ export const meta = defineMeta({
   registryDependencies: ["agent-surface"],
   files: ["ai-suggest-mode.tsx", "suggest-hunks.ts"],
   a11y:
-    'A named section. In the text, each waiting change is a link whose name says it in words — "Suggestion 2: ' +
-    'Replace “teh” with “the”" — because not every screen reader announces del and ins; following it moves to ' +
+    "A named section. In the text, each waiting change is a link named by the words it shows, so a speech user " +
+    'can say them, and described in words — "Suggestion 2: Replace “teh” with “the”" — because not every ' +
+    "screen reader announces del and ins; following it moves to " +
     "that suggestion's controls. The suggestions are an ordered list, each with its description, the agent's " +
     "reason and its status in words; Accept, Reject and Undo are described by the suggestion they act on. After a " +
     "decision focus moves to the next suggestion still waiting, then to a summary once none are, so a keyboard " +

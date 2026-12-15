@@ -12,8 +12,8 @@ export const meta = defineMeta({
   files: ["dither-funnel.tsx"],
   a11y:
     'The bars are role="img" with an aria-label giving every stage\'s value and conversion. Each ' +
-    "stage is a button over its bar, showing its name and overall conversion and named with the " +
-    "full breakdown (share of the first stage, step conversion, drop-off); hover or focus fills " +
+    "stage is a button over its bar, showing its name and overall conversion and named with those " +
+    "first, then the rest of the breakdown (value, step conversion, drop-off); hover or focus fills " +
     "the text readout and pressing pins it (aria-pressed). The data is always in a table, visually " +
     "hidden unless showTable is set.",
 });

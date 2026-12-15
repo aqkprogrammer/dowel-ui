@@ -78,6 +78,30 @@
     "reason": "disabled state: WCAG 1.4.3 exempts inactive components, but the faded text is not itself a disabled form control, so axe cannot tell"
   },
   {
+    "story": "navigation-file-tree--compact",
+    "rule": "label-content-name-mismatch",
+    "themes": ["light", "dark"],
+    "reason": "an open folder is a treeitem that owns the role=\"group\" of its children, the nested WAI-ARIA tree pattern, so axe counts every name inside it as the folder's visible text; the folder's own row shows only its name, which is its whole accessible name (\"app\"), so a speech user saying it reaches it. Files and closed folders pass, status letters included. Clearing this needs a flat tree (siblings with aria-level), which the folder open/close motion is built against"
+  },
+  {
+    "story": "navigation-file-tree--controlled",
+    "rule": "label-content-name-mismatch",
+    "themes": ["light", "dark"],
+    "reason": "an open folder is a treeitem that owns the role=\"group\" of its children, the nested WAI-ARIA tree pattern, so axe counts every name inside it as the folder's visible text; the folder's own row shows only its name, which is its whole accessible name (\"app\"), so a speech user saying it reaches it. Files and closed folders pass, status letters included. Clearing this needs a flat tree (siblings with aria-level), which the folder open/close motion is built against"
+  },
+  {
+    "story": "navigation-file-tree--custom-icons",
+    "rule": "label-content-name-mismatch",
+    "themes": ["light", "dark"],
+    "reason": "an open folder is a treeitem that owns the role=\"group\" of its children, the nested WAI-ARIA tree pattern, so axe counts every name inside it as the folder's visible text; the folder's own row shows only its name, which is its whole accessible name (\"app\"), so a speech user saying it reaches it. Files and closed folders pass, status letters included. Clearing this needs a flat tree (siblings with aria-level), which the folder open/close motion is built against"
+  },
+  {
+    "story": "navigation-file-tree--default",
+    "rule": "label-content-name-mismatch",
+    "themes": ["light", "dark"],
+    "reason": "an open folder is a treeitem that owns the role=\"group\" of its children, the nested WAI-ARIA tree pattern, so axe counts every name inside it as the folder's visible text; the folder's own row shows only its name, which is its whole accessible name (\"app\"), so a speech user saying it reaches it. Files and closed folders pass, status letters included. Clearing this needs a flat tree (siblings with aria-level), which the folder open/close motion is built against"
+  },
+  {
     "story": "navigation-rail-nav--right-to-left",
     "rule": "landmark-unique",
     "themes": ["light", "dark"],

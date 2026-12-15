@@ -7,13 +7,14 @@ import { AppStack, type AppStackItem } from "./app-stack";
 function Tile({ letter, mix }: { letter: string; mix: number }) {
   return (
     <span
-      className="flex size-full items-center justify-center text-lg font-semibold text-primary-foreground"
+      // An icon is a picture, so its letters are drawn rather than written:
+      // as text they would be words on the trigger missing from its name.
+      data-letter={letter}
+      className="flex size-full items-center justify-center text-lg font-semibold text-primary-foreground before:content-[attr(data-letter)]"
       style={{
         background: `linear-gradient(135deg, var(--color-primary), color-mix(in oklab, var(--color-primary) ${String(mix)}%, var(--color-foreground)))`,
       }}
-    >
-      {letter}
-    </span>
+    />
   );
 }
 

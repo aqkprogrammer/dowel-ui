@@ -322,7 +322,9 @@ export function DitherDonut({
               <button
                 type="button"
                 aria-pressed={pinned === index}
-                aria-label={`${datum.label}: ${formatValue(datum.value)} (${share(index)})`}
+                // The words and numbers it shows, in order, so a speech user
+                // can say them (WCAG 2.5.3).
+                aria-label={`${datum.label}: ${formatValue(datum.value)}, ${share(index)}`}
                 data-active={active === index || undefined}
                 className={cn(
                   "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-xs transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quint)] hover:bg-muted aria-pressed:bg-accent aria-pressed:text-accent-foreground data-active:bg-muted",
@@ -351,8 +353,8 @@ export function DitherDonut({
                 />
                 <span className="min-w-0 flex-1 truncate text-start font-medium text-foreground">
                   {datum.label}
-                </span>
-                <span className="text-foreground tabular-nums">{formatValue(datum.value)}</span>
+                </span>{" "}
+                <span className="text-foreground tabular-nums">{formatValue(datum.value)}</span>{" "}
                 <span className="w-9 text-end font-mono text-2xs text-muted-foreground">
                   {share(index)}
                 </span>

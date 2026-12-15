@@ -68,8 +68,11 @@ describe("DitherFunnel", () => {
 
   it("gives each stage a button showing its name and conversion", () => {
     renderFunnel();
-    const leads = screen.getByRole("button", { name: /^Leads: 62/ });
-    expect(leads).toHaveTextContent("Leads62%");
+    // Named by what it shows first, so a speech user can say it (WCAG 2.5.3).
+    const leads = screen.getByRole("button", {
+      name: "Leads: 62% of Visitors, 62, 62% from Visitors, 38 dropped",
+    });
+    expect(leads).toHaveTextContent("Leads 62%");
   });
 
   it("draws each bar clipped in its colour, lengths against the largest", () => {
@@ -180,8 +183,8 @@ describe("DitherFunnel", () => {
         formatPercent={(share) => share.toFixed(2)}
       />,
     );
-    expect(screen.getByRole("button", { name: "Signups: 40 users" })).toHaveTextContent(
-      "Signups1.00",
+    expect(screen.getByRole("button", { name: "Signups: 1.00, 40 users" })).toHaveTextContent(
+      "Signups 1.00",
     );
     act(() => void mock.flush(90));
     const xs = mock.calls

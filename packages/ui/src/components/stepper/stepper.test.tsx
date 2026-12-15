@@ -40,10 +40,11 @@ describe("Stepper", () => {
 
   it("names finished steps as completed", () => {
     render(<Stepper steps={STEPS} defaultStep={2} navigation="completed" />);
+    // Named by all it shows, in order, then that it is done (WCAG 2.5.3).
     expect(
-      screen.getByRole("button", { name: "Account completed" }),
-    ).toHaveAccessibleDescription("Create your account");
-    expect(screen.getByRole("button", { name: "Preferences" })).toHaveAttribute(
+      screen.getByRole("button", { name: "Account Create your account completed" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "3 Preferences" })).toHaveAttribute(
       "aria-current",
       "step",
     );
@@ -67,7 +68,7 @@ describe("Stepper", () => {
     const { container } = render(
       <Stepper steps={STEPS} navigation="all" onStepChange={onStepChange} />,
     );
-    await user.click(screen.getByRole("button", { name: "Preferences" }));
+    await user.click(screen.getByRole("button", { name: "3 Preferences" }));
     expect(onStepChange).toHaveBeenCalledWith(2);
     expect(screen.getByText("Preferences form")).toBeInTheDocument();
     const panel = container.querySelector<HTMLElement>('[data-slot="stepper-panel"]');
@@ -85,14 +86,14 @@ describe("Stepper", () => {
     const user = userEvent.setup();
     const onStepChange = vi.fn();
     render(<Stepper steps={STEPS} navigation="all" onStepChange={onStepChange} />);
-    await user.click(screen.getByRole("button", { name: "Account" }));
+    await user.click(screen.getByRole("button", { name: "1 Account Create your account" }));
     expect(onStepChange).not.toHaveBeenCalled();
   });
 
   it("only lets finished steps be revisited in completed mode", () => {
     render(<Stepper steps={STEPS} defaultStep={1} navigation="completed" />);
     expect(screen.getAllByRole("button")).toHaveLength(2);
-    expect(screen.queryByRole("button", { name: "Preferences" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Preferences/ })).not.toBeInTheDocument();
   });
 
   it("skips disabled steps", () => {
@@ -177,7 +178,7 @@ describe("Stepper", () => {
     const { rerender } = render(
       <Stepper steps={STEPS} step={0} navigation="all" onStepChange={onStepChange} />,
     );
-    await user.click(screen.getByRole("button", { name: "Profile" }));
+    await user.click(screen.getByRole("button", { name: /^\d? ?Profile Set up your profile/ }));
     expect(onStepChange).toHaveBeenCalledWith(1);
     expect(items()[0]).toHaveAttribute("data-state", "current");
 
@@ -224,7 +225,7 @@ describe("Stepper", () => {
       />,
     );
     expect(screen.getByRole("list", { name: "Checkout" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Account done" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Account .*done$/ })).toBeInTheDocument();
   });
 
   it("lets the consumer className win and forwards a ref", () => {

@@ -46,7 +46,7 @@ describe("CommentBubble", () => {
     const thread = document.getElementById(trigger.getAttribute("aria-controls")!);
     expect(thread).toHaveAttribute("inert");
     expect(surface()).toHaveStyle({ width: "32px", height: "32px" });
-    expect(screen.getByText("EC")).toBeInTheDocument();
+    expect(trigger.querySelector("[data-initials]")).toHaveAttribute("data-initials", "EC");
   });
 
   it("expands on click to show the thread, and collapses again", async () => {

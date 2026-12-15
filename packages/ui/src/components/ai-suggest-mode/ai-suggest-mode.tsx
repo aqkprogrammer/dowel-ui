@@ -296,7 +296,9 @@ export function SuggestMode({
               href={`#${itemId(hunk)}`}
               data-slot="suggest-mode-change"
               data-state="pending"
-              aria-label={`Suggestion ${String(hunks.indexOf(hunk) + 1)}: ${describeHunk(hunk)}`}
+              // Named by the words it shows, so a speech user can say them
+              // (WCAG 2.5.3); what the change does is its description.
+              aria-describedby={`${itemId(hunk)}-change`}
               onClick={(event) => {
                 event.preventDefault();
                 itemRefs.current
@@ -314,11 +316,16 @@ export function SuggestMode({
                   {hunk.removed}
                 </del>
               ) : null}
+              {/* A word space between the two, or both run into one word. */}
+              {hunk.removed && hunk.added ? " " : null}
               {hunk.added ? (
                 <ins className="bg-success/15 text-foreground underline decoration-success/70 decoration-2 underline-offset-2">
                   {hunk.added}
                 </ins>
               ) : null}
+              <span id={`${itemId(hunk)}-change`} hidden>
+                {`Suggestion ${String(hunks.indexOf(hunk) + 1)}: ${describeHunk(hunk)}`}
+              </span>
             </a>
           );
         })}

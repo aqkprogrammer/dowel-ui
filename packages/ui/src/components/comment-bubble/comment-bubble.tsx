@@ -69,7 +69,12 @@ function Face({ author }: { author: CommentBubbleAuthor }) {
   return (
     <Avatar size="xs" className="size-6">
       {author.avatarUrl ? <AvatarImage src={author.avatarUrl} alt="" /> : null}
-      <AvatarFallback className="text-[0.625rem]">{initials(author.name)}</AvatarFallback>
+      {/* Drawn, not written: initials are the picture of a person, and as
+          text they would be words on the pin missing from its name. */}
+      <AvatarFallback
+        data-initials={initials(author.name)}
+        className="text-[0.625rem] before:content-[attr(data-initials)]"
+      />
     </Avatar>
   );
 }

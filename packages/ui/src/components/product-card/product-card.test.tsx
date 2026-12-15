@@ -75,7 +75,7 @@ describe("ProductCard", () => {
     vi.useFakeTimers();
     const onAddToCart = vi.fn();
     render(<ProductCard {...base} onAddToCart={onAddToCart} />);
-    const button = screen.getByRole("button", { name: "Add Nike Air Max to cart" });
+    const button = screen.getByRole("button", { name: "Add to cart: Nike Air Max" });
 
     fireEvent.click(button);
     expect(onAddToCart).toHaveBeenCalledOnce();
@@ -95,7 +95,7 @@ describe("ProductCard", () => {
     render(<ProductCard {...base} onAddToCart={onAddToCart} />);
     await user.tab(); // wishlist
     await user.tab(); // add to cart
-    expect(screen.getByRole("button", { name: "Add Nike Air Max to cart" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Add to cart: Nike Air Max" })).toHaveFocus();
     await user.keyboard("{Enter}");
     expect(onAddToCart).toHaveBeenCalledOnce();
   });

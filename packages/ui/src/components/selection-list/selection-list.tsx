@@ -403,9 +403,12 @@ export function SelectionList({
               }}
               role="option"
               aria-selected={selected}
-              aria-labelledby={`${baseId}-${String(index)}-name`}
-              aria-describedby={
-                item.description ? `${baseId}-${String(index)}-description` : undefined
+              // Named by everything it shows, so a speech user can say any of
+              // it (WCAG 2.5.3).
+              aria-labelledby={
+                item.description
+                  ? `${baseId}-${String(index)}-name ${baseId}-${String(index)}-description`
+                  : `${baseId}-${String(index)}-name`
               }
               tabIndex={index === current ? 0 : -1}
               data-slot="selection-list-option"
@@ -424,7 +427,12 @@ export function SelectionList({
             >
               <Avatar size="sm" aria-hidden="true">
                 {item.avatar ? <AvatarImage src={item.avatar} alt="" /> : null}
-                <AvatarFallback>{initials(item.name)}</AvatarFallback>
+                {/* Drawn, not written: initials are the picture of a person,
+                    and as text they would be words missing from the name. */}
+                <AvatarFallback
+                  data-initials={initials(item.name)}
+                  className="before:content-[attr(data-initials)]"
+                />
               </Avatar>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span
@@ -432,7 +440,7 @@ export function SelectionList({
                   className="truncate text-[0.8125rem] font-medium"
                 >
                   {item.name}
-                </span>
+                </span>{" "}
                 {item.description ? (
                   <span
                     id={`${baseId}-${String(index)}-description`}

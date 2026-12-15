@@ -212,9 +212,12 @@ function Face({
       style={style}
     >
       {person.avatar ? <AvatarImage src={person.avatar} alt="" /> : null}
-      <AvatarFallback className="bg-muted text-[0.5625rem]">
-        {initials(person.name)}
-      </AvatarFallback>
+      {/* Drawn, not written: initials are the picture of a person, and as
+          text they would be words on the trigger missing from its name. */}
+      <AvatarFallback
+        data-initials={initials(person.name)}
+        className="bg-muted text-[0.5625rem] before:content-[attr(data-initials)]"
+      />
     </Avatar>
   );
 }
@@ -399,16 +402,16 @@ export function AssigneePicker({
                 ) : null;
               })}
               {overflow > 0 ? (
+                // Drawn like the faces it stands in for; the name lists everyone.
                 <span
                   data-slot="assignee-picker-overflow"
+                  data-count={`+${String(overflow)}`}
                   className={cn(
-                    "absolute top-0 flex items-center justify-center rounded-full bg-muted text-[0.625rem] font-semibold text-muted-foreground ring-(--assignee-picker-surface)",
+                    "absolute top-0 flex items-center justify-center rounded-full bg-muted text-[0.625rem] font-semibold text-muted-foreground ring-(--assignee-picker-surface) before:content-[attr(data-count)]",
                     faceRing,
                   )}
                   style={place(slots - 1)}
-                >
-                  +{overflow}
-                </span>
+                />
               ) : null}
             </span>
             {assigned.length === 0 ? (
@@ -455,9 +458,12 @@ export function AssigneePicker({
                 }}
                 role="option"
                 aria-selected={selected}
-                aria-labelledby={`${baseId}-${String(index)}-name`}
-                aria-describedby={
-                  person.description ? `${baseId}-${String(index)}-description` : undefined
+                // Named by everything it shows, so a speech user can say any
+                // of it (WCAG 2.5.3).
+                aria-labelledby={
+                  person.description
+                    ? `${baseId}-${String(index)}-name ${baseId}-${String(index)}-description`
+                    : `${baseId}-${String(index)}-name`
                 }
                 tabIndex={index === Math.min(active, people.length - 1) ? 0 : -1}
                 data-slot="assignee-picker-option"
@@ -478,7 +484,10 @@ export function AssigneePicker({
               >
                 <Avatar size="sm" aria-hidden="true">
                   {person.avatar ? <AvatarImage src={person.avatar} alt="" /> : null}
-                  <AvatarFallback>{initials(person.name)}</AvatarFallback>
+                  <AvatarFallback
+                    data-initials={initials(person.name)}
+                    className="before:content-[attr(data-initials)]"
+                  />
                 </Avatar>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span
@@ -486,7 +495,7 @@ export function AssigneePicker({
                     className="truncate text-[0.8125rem] font-medium"
                   >
                     {person.name}
-                  </span>
+                  </span>{" "}
                   {person.description ? (
                     <span
                       id={`${baseId}-${String(index)}-description`}

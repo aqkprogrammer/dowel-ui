@@ -86,13 +86,15 @@ describe("FileTree", () => {
     );
     const added = item("card.tsx, added");
     const badge = added.querySelector('[data-slot="file-tree-status"]');
-    expect(badge).toHaveTextContent("A");
+    expect(badge?.querySelector("[data-letter]")).toHaveAttribute("data-letter", "A");
     expect(badge).toHaveClass("text-success");
     expect(badge).toHaveAttribute("aria-hidden", "true");
     expect(item("legacy.ts, deleted").querySelector(".line-through")).not.toBeNull();
     expect(
-      item("button.tsx, modified").querySelector('[data-slot="file-tree-status"]'),
-    ).toHaveTextContent("M");
+      item("button.tsx, modified").querySelector(
+        '[data-slot="file-tree-status"] [data-letter]',
+      ),
+    ).toHaveAttribute("data-letter", "M");
   });
 
   it("takes custom status words", () => {

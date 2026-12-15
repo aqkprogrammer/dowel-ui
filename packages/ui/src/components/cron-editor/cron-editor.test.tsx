@@ -326,7 +326,7 @@ describe("CronEditor", () => {
       const user = userEvent.setup();
       render(<Editor />);
 
-      await user.click(screen.getByRole("button", { name: "Friday" }));
+      await user.click(screen.getByRole("button", { name: "Fri" }));
       expect(expression()).toHaveValue("0 9 * * 1,5");
     });
   });
@@ -335,11 +335,11 @@ describe("CronEditor", () => {
     it("recognises the shape of the expression", () => {
       const { rerender } = render(<Editor />);
       expect(frequency()).toHaveTextContent("Every week");
-      expect(screen.getByRole("button", { name: "Monday" })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: "Mon" })).toHaveAttribute(
         "aria-pressed",
         "true",
       );
-      expect(screen.getByRole("button", { name: "Tuesday" })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: "Tue" })).toHaveAttribute(
         "aria-pressed",
         "false",
       );
@@ -400,10 +400,10 @@ describe("CronEditor", () => {
       render(<Editor defaultValue="0 9 * * 3" onValueChange={onValueChange} />);
 
       expect(screen.getByRole("group", { name: "On" })).toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Monday" }));
+      await user.click(screen.getByRole("button", { name: "Mon" }));
       expect(onValueChange).toHaveBeenLastCalledWith("0 9 * * 1,3");
 
-      await user.click(screen.getByRole("button", { name: "Wednesday" }));
+      await user.click(screen.getByRole("button", { name: "Wed" }));
       expect(onValueChange).toHaveBeenLastCalledWith("0 9 * * 1");
     });
 
@@ -412,14 +412,14 @@ describe("CronEditor", () => {
       const user = userEvent.setup();
       render(<Editor defaultValue="0 9 * * 1-4" onValueChange={onValueChange} />);
 
-      await user.click(screen.getByRole("button", { name: "Friday" }));
+      await user.click(screen.getByRole("button", { name: "Fri" }));
       expect(onValueChange).toHaveBeenLastCalledWith("0 9 * * 1-5");
 
       // Sunday is 0, so Sunday to Friday is one run.
-      await user.click(screen.getByRole("button", { name: "Sunday" }));
+      await user.click(screen.getByRole("button", { name: "Sun" }));
       expect(onValueChange).toHaveBeenLastCalledWith("0 9 * * 0-5");
 
-      await user.click(screen.getByRole("button", { name: "Wednesday" }));
+      await user.click(screen.getByRole("button", { name: "Wed" }));
       expect(onValueChange).toHaveBeenLastCalledWith("0 9 * * 0-2,4,5");
     });
 
@@ -428,10 +428,10 @@ describe("CronEditor", () => {
       const user = userEvent.setup();
       render(<Editor onValueChange={onValueChange} />);
 
-      await user.click(screen.getByRole("button", { name: "Monday" }));
+      await user.click(screen.getByRole("button", { name: "Mon" }));
 
       expect(onValueChange).not.toHaveBeenCalled();
-      expect(screen.getByRole("button", { name: "Monday" })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: "Mon" })).toHaveAttribute(
         "aria-pressed",
         "true",
       );
@@ -483,7 +483,7 @@ describe("CronEditor", () => {
     const user = userEvent.setup();
     const { rerender } = render(<Editor value="0 9 * * 1" onValueChange={onValueChange} />);
 
-    await user.click(screen.getByRole("button", { name: "Friday" }));
+    await user.click(screen.getByRole("button", { name: "Fri" }));
     expect(onValueChange).toHaveBeenCalledWith("0 9 * * 1,5");
     expect(expression()).toHaveValue("0 9 * * 1");
 

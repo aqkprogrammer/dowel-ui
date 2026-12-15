@@ -271,16 +271,31 @@ export function ComboboxTrigger({
   className,
   placeholder = "Select…",
   children,
+  id: idProp,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ...props
 }: ComboboxTriggerProps) {
   const { value, open } = useCombobox("ComboboxTrigger");
+  const uid = useId();
+  const id = idProp ?? `${uid}-trigger`;
+  const valueId = `${uid}-value`;
+  // A label from outside names the field; the words on the button are the
+  // value or the placeholder. The name is both, label first, so a speech user
+  // who says what the button shows still reaches it (WCAG 2.5.3). An
+  // aria-label comes in through the button's own id.
+  const labelledBy =
+    ariaLabel || ariaLabelledBy ? `${ariaLabelledBy ?? id} ${valueId}` : undefined;
 
   return (
     <PopoverPrimitive.Trigger asChild>
       <button
         type="button"
+        id={id}
         data-slot="combobox-trigger"
         aria-expanded={open}
+        aria-label={ariaLabel}
+        aria-labelledby={labelledBy}
         className={cn(
           "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-background",
           "px-3 text-sm shadow-xs transition-[border-color,box-shadow] duration-[var(--duration-fast)]",
@@ -292,7 +307,7 @@ export function ComboboxTrigger({
         )}
         {...props}
       >
-        <span className={cn("truncate", !value && "text-muted-foreground")}>
+        <span id={valueId} className={cn("truncate", !value && "text-muted-foreground")}>
           {children ?? value ?? placeholder}
         </span>
         <svg

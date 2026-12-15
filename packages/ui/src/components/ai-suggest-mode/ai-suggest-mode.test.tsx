@@ -35,7 +35,10 @@ describe("SuggestMode", () => {
 
   it("shows each change where it would go, named in words", () => {
     render(<SuggestMode value={TEXT} edits={EDITS} />);
-    const change = screen.getByRole("link", { name: "Suggestion 1: Replace “Teh” with “The”" });
+    const change = screen.getByRole("link", {
+      name: "Teh The",
+      description: "Suggestion 1: Replace “Teh” with “The”",
+    });
     expect(change.querySelector("del")).toHaveTextContent("Teh");
     expect(change.querySelector("ins")).toHaveTextContent("The");
   });
@@ -118,7 +121,7 @@ describe("SuggestMode", () => {
   it("follows a link in the text to that suggestion's controls", async () => {
     const user = userEvent.setup();
     render(<SuggestMode value={TEXT} edits={EDITS} />);
-    await user.click(screen.getByRole("link", { name: /Suggestion 3/ }));
+    await user.click(screen.getByRole("link", { description: /Suggestion 3/ }));
     expect(
       screen.getByRole("button", { name: "Accept", description: /utilise/ }),
     ).toHaveFocus();
@@ -136,7 +139,7 @@ describe("SuggestMode", () => {
   it("diffs a whole rewrite", () => {
     render(<SuggestMode value="The quick fox." rewrite="The swift fox." />);
     expect(
-      screen.getByRole("link", { name: "Suggestion 1: Replace “quick” with “swift”" }),
+      screen.getByRole("link", { description: "Suggestion 1: Replace “quick” with “swift”" }),
     ).toBeInTheDocument();
   });
 

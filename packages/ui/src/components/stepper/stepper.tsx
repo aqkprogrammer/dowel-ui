@@ -237,12 +237,15 @@ export function Stepper({
                   />
                 ) : null}
                 <span className="grid place-items-center">
-                  <span className="col-start-1 row-start-1 transition-[opacity,scale] duration-[var(--duration-normal)] ease-[var(--ease-overshoot)] group-data-[state=complete]/step:scale-50 group-data-[state=complete]/step:opacity-0 [&_svg]:size-4">
+                  <span
+                    id={`${base}-number`}
+                    className="col-start-1 row-start-1 transition-[opacity,scale] duration-[var(--duration-normal)] ease-[var(--ease-overshoot)] group-data-[state=complete]/step:scale-50 group-data-[state=complete]/step:opacity-0 [&_svg]:size-4"
+                  >
                     {step.icon ?? index + 1}
                   </span>
                   <Check />
                 </span>
-              </span>
+              </span>{" "}
               <span
                 className={cn("grid gap-0.5 text-start", !vertical && "sr-only sm:not-sr-only")}
               >
@@ -252,7 +255,7 @@ export function Stepper({
                   className="text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-normal)] group-data-[state=current]/step:text-foreground"
                 >
                   {step.label}
-                </span>
+                </span>{" "}
                 {state === "complete" ? (
                   <span id={`${base}-status`} className="sr-only">
                     {completedLabel}
@@ -295,12 +298,18 @@ export function Stepper({
                   }}
                   type="button"
                   tabIndex={tabStop === index ? 0 : -1}
-                  aria-labelledby={
-                    state === "complete" ? `${base}-label ${base}-status` : `${base}-label`
-                  }
-                  aria-describedby={
-                    step.description != null ? `${base}-description` : undefined
-                  }
+                  // Everything the step shows, in the order it shows it, so a
+                  // speech user can say any of it (WCAG 2.5.3): the number
+                  // (hidden once a tick replaces it), label, description, and
+                  // last, unseen, that it is done.
+                  aria-labelledby={[
+                    state === "complete" ? null : `${base}-number`,
+                    `${base}-label`,
+                    step.description != null ? `${base}-description` : null,
+                    state === "complete" ? `${base}-status` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                   className={cn(
                     shared.className,
                     "cursor-pointer [&:active_[data-slot=stepper-indicator]]:scale-90",

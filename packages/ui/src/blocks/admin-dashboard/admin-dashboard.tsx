@@ -263,13 +263,20 @@ export function AdminDashboardBlock({
                   <Button
                     variant="ghost"
                     className="h-auto w-full justify-start gap-2.5 px-2 py-1.5"
-                    aria-label={`Account menu for ${user.name}`}
+                    // Starts with the words on the button, so a speech user can
+                    // say what they see (WCAG 2.5.3).
+                    aria-label={`${user.name}${user.subtitle ? `, ${user.subtitle}` : ""}, account menu`}
                   >
-                    <Avatar size="sm">
-                      <AvatarFallback>{initials(user.name)}</AvatarFallback>
+                    <Avatar size="sm" aria-hidden="true">
+                      {/* Drawn, not written: the initials are the picture of
+                          the person, not a label to say. */}
+                      <AvatarFallback
+                        data-initials={initials(user.name)}
+                        className="before:content-[attr(data-initials)]"
+                      />
                     </Avatar>
                     <SidebarMenuLabel className="flex min-w-0 flex-col items-start">
-                      <span className="truncate text-sm font-medium">{user.name}</span>
+                      <span className="truncate text-sm font-medium">{user.name}</span>{" "}
                       {user.subtitle ? (
                         <span className="truncate text-xs text-muted-foreground">
                           {user.subtitle}

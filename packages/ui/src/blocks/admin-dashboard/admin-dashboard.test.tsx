@@ -210,7 +210,9 @@ describe("AdminDashboardBlock", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Account menu for Dana Whitfield" }));
+    await user.click(
+      screen.getByRole("button", { name: "Dana Whitfield, Owner, account menu" }),
+    );
     await user.click(screen.getByRole("menuitem", { name: "Sign out" }));
     expect(onSignOut).toHaveBeenCalledTimes(1);
   });
