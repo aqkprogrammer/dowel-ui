@@ -64,7 +64,7 @@ describe("AssigneePicker", () => {
     // 28 + (n − 1) × (28 − overlap): an 18px step at the default overlap.
     expect(rail()).toHaveStyle({ width: "46px" });
     expect(faces()[1]).toHaveStyle({ insetInlineStart: "18px" });
-    expect(faces()[0]).toHaveTextContent("AM");
+    expect(faces()[0]?.querySelector("[data-initials]")).toHaveAttribute("data-initials", "AM");
     // Faces already there on first paint do not fly in.
     expect(faces()[0]).toHaveAttribute("data-state", "idle");
   });
@@ -84,8 +84,8 @@ describe("AssigneePicker", () => {
     expect(options).toHaveLength(4);
     expect(options[2]).toHaveAttribute("aria-selected", "true");
     expect(options[0]).toHaveAttribute("aria-selected", "false");
-    expect(options[0]).toHaveAccessibleName("Adam Marsh");
-    expect(options[0]).toHaveAccessibleDescription("Design");
+    // Named by all it shows, the description included (WCAG 2.5.3).
+    expect(options[0]).toHaveAccessibleName("Adam Marsh Design");
     await waitFor(() => expect(options[2]).toHaveFocus());
     expect(options[2]).toHaveAttribute("tabindex", "0");
     expect(options[0]).toHaveAttribute("tabindex", "-1");
@@ -213,7 +213,7 @@ describe("AssigneePicker", () => {
     const leaving = document.querySelector(
       '[data-slot="assignee-picker-face"][data-state="leave"]',
     );
-    expect(leaving).toHaveTextContent("AM");
+    expect(leaving?.querySelector("[data-initials]")).toHaveAttribute("data-initials", "AM");
     await waitFor(() =>
       expect(
         document.querySelector('[data-slot="assignee-picker-face"][data-state="leave"]'),
@@ -252,7 +252,8 @@ describe("AssigneePicker", () => {
   it("collapses extra people into a +N slot", () => {
     render(<Example defaultValue={["adam", "priya", "nora", "marco"]} maxFaces={3} />);
     expect(faces()).toHaveLength(2);
-    expect(document.querySelector('[data-slot="assignee-picker-overflow"]')).toHaveTextContent(
+    expect(document.querySelector('[data-slot="assignee-picker-overflow"]')).toHaveAttribute(
+      "data-count",
       "+2",
     );
     expect(rail()).toHaveStyle({ width: "64px" });

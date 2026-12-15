@@ -1,6 +1,12 @@
 "use client";
 
-import { DayPicker, getDefaultClassNames, type DayPickerProps } from "react-day-picker";
+import {
+  DayPicker,
+  getDefaultClassNames,
+  type DateLibOptions,
+  type DayPickerProps,
+  type Modifiers,
+} from "react-day-picker";
 
 import { buttonVariants } from "@/components/button";
 import { focusRing } from "@/lib/styles";
@@ -17,10 +23,28 @@ import { cn } from "@/lib/utils";
  */
 export type CalendarProps = DayPickerProps;
 
+/**
+ * A day's name, with the day written as the button shows it. DayPicker's
+ * default says "December 28th", and a speech user who says the "28" on the
+ * button names nothing (WCAG 2.5.3). The locale's full date style writes the
+ * bare number ("Sunday, December 28, 2025"; "Sonntag, 28. Dezember 2025").
+ */
+function labelDayButton(date: Date, modifiers: Modifiers, options?: DateLibOptions): string {
+  let label = new Intl.DateTimeFormat(options?.locale?.code, {
+    dateStyle: "full",
+    timeZone: options?.timeZone,
+    numberingSystem: options?.numerals ?? "latn",
+  }).format(date);
+  if (modifiers.today) label = `Today, ${label}`;
+  if (modifiers.selected) label = `${label}, selected`;
+  return label;
+}
+
 export function Calendar({
   className,
   classNames,
   showOutsideDays = true,
+  labels,
   ...props
 }: CalendarProps) {
   const defaults = getDefaultClassNames();
@@ -29,6 +53,7 @@ export function Calendar({
     <DayPicker
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
+      labels={{ labelDayButton, ...labels }}
       className={cn("p-3", className)}
       classNames={{
         ...defaults,

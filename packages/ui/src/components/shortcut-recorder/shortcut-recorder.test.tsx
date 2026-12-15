@@ -19,7 +19,7 @@ function Example(props: Partial<ShortcutRecorderProps> = {}) {
   return <ShortcutRecorder label="Open search" platform="mac" onChange={vi.fn()} {...props} />;
 }
 
-const recorder = () => screen.getByRole("button", { name: "Open search" });
+const recorder = () => screen.getByRole("button", { name: /^Open search/ });
 const status = () => screen.getByRole("status");
 
 /** A keydown on the recorder, the way a browser sends it. */
@@ -170,6 +170,8 @@ describe("ShortcutRecorder", () => {
   it("is a button named for what the shortcut does, described by its value", () => {
     render(<Example value="Mod+K" />);
 
+    // The label, then what the button shows, in words (WCAG 2.5.3).
+    expect(recorder()).toHaveAccessibleName("Open search Command K");
     expect(recorder()).toHaveAccessibleDescription("Command K. Press to change.");
     expect(screen.getByText("⌘")).toBeInTheDocument();
     expect(screen.getByText("K")).toBeInTheDocument();
@@ -177,12 +179,14 @@ describe("ShortcutRecorder", () => {
 
   it("says when nothing is set", () => {
     render(<Example />);
+    expect(recorder()).toHaveAccessibleName("Open search Not set");
     expect(recorder()).toHaveAccessibleDescription("Not set. Press to record.");
     expect(screen.queryByRole("button", { name: /Clear/ })).not.toBeInTheDocument();
   });
 
   it("shows words instead of symbols off a Mac", () => {
     render(<Example value="Mod+Shift+K" platform="other" />);
+    expect(recorder()).toHaveAccessibleName("Open search Control Shift K");
     expect(recorder()).toHaveAccessibleDescription("Control Shift K. Press to change.");
     expect(screen.getByText("Control")).toBeInTheDocument();
   });

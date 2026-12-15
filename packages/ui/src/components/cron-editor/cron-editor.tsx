@@ -277,7 +277,7 @@ function build(state: BuilderState, current: string): string {
 /** Monday first, Sunday last. */
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 // 4 January 2026 is a Sunday; 1 January 2026 is in month 1.
-const weekdayName = (day: number, locale: string | undefined, style: "long" | "short") =>
+const weekdayName = (day: number, locale: string | undefined, style: "short") =>
   new Intl.DateTimeFormat(locale, { weekday: style }).format(new Date(2026, 0, 4 + day));
 const monthName = (month: number, locale: string | undefined) =>
   new Intl.DateTimeFormat(locale, { month: "long" }).format(new Date(2026, month - 1, 1));
@@ -405,7 +405,8 @@ export function CronBuilder({ className, ...props }: CronBuilderProps) {
                   key={day}
                   type="button"
                   aria-pressed={pressed}
-                  aria-label={weekdayName(day, locale, "long")}
+                  // Named by the day it shows ("Mon"), not the long form: a
+                  // speech user says what is on the button (WCAG 2.5.3).
                   className={cn(
                     "h-8 min-w-9 rounded-md border px-2 text-xs font-medium transition-colors",
                     pressed

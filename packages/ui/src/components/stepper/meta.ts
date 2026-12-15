@@ -12,7 +12,8 @@ export const meta = defineMeta({
   files: ["stepper.tsx"],
   a11y:
     'An ordered list named "Progress", with aria-current="step" on the current step and finished steps ' +
-    'named with a visually hidden "completed". Steps are plain list items unless `navigation` makes them ' +
+    'named with a visually hidden "completed". A step is named by all it shows, in order (number, label, ' +
+    "description), so a speech user can say any of it. Steps are plain list items unless `navigation` makes them " +
     "choosable; then they are buttons sharing one tab stop, moved between with the arrow keys (mirrored in " +
     "RTL, Up/Down when vertical), Home and End, and chosen with Enter or Space. The content area is a group " +
     "labelled by the current step. Horizontal labels collapse to screen-reader-only text on narrow screens. " +

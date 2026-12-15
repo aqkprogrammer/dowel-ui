@@ -300,7 +300,9 @@ export function ProductCard({
               activeIcon={<CheckIcon />}
               label="Add to cart"
               activeLabel="Added"
-              aria-label={`Add ${title} to cart`}
+              // Opens with the words on the button, so a speech user can
+              // say them (WCAG 2.5.3); the product follows.
+              aria-label={`Add to cart: ${title}`}
               announcement={`${title} added to cart`}
               onClick={() => onAddToCart?.()}
               className="relative z-10 w-full data-[state=active]:bg-success data-[state=active]:text-success-foreground"

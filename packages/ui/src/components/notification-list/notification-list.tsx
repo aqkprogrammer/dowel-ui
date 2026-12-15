@@ -322,7 +322,7 @@ export function NotificationList({
         >
           <span id={labelId} className="text-sm font-semibold text-foreground">
             {label}
-          </span>
+          </span>{" "}
           <span
             data-slot="notification-list-count"
             className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold text-primary-foreground tabular-nums"

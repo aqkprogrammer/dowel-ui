@@ -16,6 +16,50 @@ per-package changelogs, whatever an earlier version of this line claimed.
   unaffected, as is `@dowel-ui/react/voice-state`. Comments only; no code
   changed.
 
+### Fixed
+
+- **A control's name now contains the words it shows** (WCAG 2.5.3, Label in
+  Name), so a speech user who says what they see reaches it. axe-core 4.14
+  checks this by default, and the browser accessibility job had failed on it
+  since the 4.14 upgrade. Names changed, so tests that find these controls
+  by name need updating:
+  - `calendar`: a day button is named in the locale's full date style,
+    "Sunday, December 28, 2025", not "December 28th", which does not contain
+    the "28" it shows.
+  - `cron-editor`: weekday toggles are named by the day they show ("Mon"), not
+    the long form.
+  - `product-card`: "Add to cart: Nike Air Max", not "Add Nike Air Max to
+    cart".
+  - `combobox`: a trigger named by aria-label or aria-labelledby adds the
+    value or placeholder it shows ("Framework Next.js").
+  - `shortcut-recorder`: the button adds the keys it shows, in words ("Open
+    search Command K"; "Control Shift K" off a Mac); key caps are spaced so
+    they read as separate words.
+  - `stepper`: a step is named by its number, label and description, then
+    "completed" once done; the description is no longer a separate
+    description.
+  - `selection-list` and `assignee-picker`: rows are named by name and
+    description together.
+  - `dither-funnel`: a stage button opens with its label and the share it
+    shows ("Leads: 62% of Visitors, 62, …"); the chart's summary and readout
+    keep their wording. `dither-donut`: "Unlimited: 1,240, 35%", without the
+    brackets that hid the share.
+  - `ai-suggest-mode`: a change link is named by its words ("Teh The") and
+    described by the suggestion ("Suggestion 1: Replace “Teh” with “The”");
+    a space now separates the removed and the inserted text.
+  - `gravity-field`: words laid over the field lead its name, then `label`.
+  - `admin-dashboard`: the account button is "Dana Whitfield, Owner, account
+    menu".
+- Initials in avatars inside a named control (`assignee-picker`,
+  `selection-list`, `comment-bubble`, `admin-dashboard`), `assignee-picker`'s
+  "+N" and `file-tree`'s status letters are drawn with CSS, not written as
+  text, because they are pictures: as text they were words on the control
+  missing from its name. They look the same. `notification-list`,
+  `dither-donut` and `dither-funnel` put a space between label and number so
+  the two do not read as one word.
+- The `shader-background` page story's header is dark enough for white text
+  over a light page.
+
 ## 0.18.0
 
 ### Added

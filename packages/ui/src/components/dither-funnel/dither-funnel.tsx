@@ -188,6 +188,20 @@ export function DitherFunnel({
       `${formatPercent(conversion.step)} from ${previous}, ${formatValue(conversion.dropped)} dropped`
     );
   };
+  // A stage button's name opens with what the row shows, its label then its
+  // share, so a speech user can say what they see (WCAG 2.5.3).
+  const stageName = (i: number) => {
+    const stage = stages[i];
+    const conversion = conversions[i];
+    if (!stage || !conversion) return "";
+    const shown = `${stage.label}: ${formatPercent(conversion.overall)}`;
+    if (i === 0) return `${shown}, ${formatValue(values[i] ?? 0)}`;
+    const previous = stages[i - 1]?.label ?? "";
+    return (
+      `${shown} of ${first?.label ?? ""}, ${formatValue(values[i] ?? 0)}, ` +
+      `${formatPercent(conversion.step)} from ${previous}, ${formatValue(conversion.dropped)} dropped`
+    );
+  };
   const summary =
     description ??
     (stages.length === 0
@@ -218,7 +232,7 @@ export function DitherFunnel({
               <button
                 type="button"
                 aria-pressed={pinned === i}
-                aria-label={breakdown(i)}
+                aria-label={stageName(i)}
                 data-active={lit === i || undefined}
                 className={cn(
                   "flex flex-1 items-center justify-between gap-2 rounded-md px-1.5 text-xs font-medium",
@@ -242,7 +256,7 @@ export function DitherFunnel({
               >
                 <span className="truncate rounded-sm bg-background/80 px-1 text-foreground">
                   {stage.label}
-                </span>
+                </span>{" "}
                 <span className="rounded-sm bg-background/80 px-1 text-muted-foreground tabular-nums">
                   {formatPercent(conversions[i]?.overall ?? 0)}
                 </span>

@@ -371,7 +371,12 @@ function FileTreeItem({
             )}
           >
             <span className="size-1.5 rounded-full bg-current" />
-            {STATUS[status].letter}
+            {/* Drawn, not written: the letter is a badge, and the item's
+                name already says the status in words. */}
+            <span
+              data-letter={STATUS[status].letter}
+              className="before:content-[attr(data-letter)]"
+            />
           </span>
         ) : null}
       </div>

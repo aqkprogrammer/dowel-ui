@@ -6,6 +6,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useId,
   useImperativeHandle,
   useRef,
   useState,
@@ -238,9 +239,12 @@ export function GravityField({
   onPointerCancel,
   onLostPointerCapture,
   onKeyDown,
+  id: idProp,
   ...props
 }: GravityFieldProps) {
   const reduced = usePrefersReducedMotion();
+  const uid = useId();
+  const id = idProp ?? `${uid}-field`;
   const [glyphs, setGlyphs] = useState<GlyphRecord[]>([]);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const worldRef = useRef<GravityWorld>(createWorld(0, 0, gravity));
@@ -591,7 +595,12 @@ export function GravityField({
         ref={setRef}
         role="button"
         tabIndex={0}
+        id={id}
         aria-label={label}
+        // Words laid over the field are on the button, so they lead its name
+        // and a speech user can say them (WCAG 2.5.3); the label follows,
+        // read through the field's own id.
+        aria-labelledby={children != null ? `${uid}-overlay ${id}` : undefined}
         data-slot="gravity-field"
         className={cn(gravityFieldVariants({ surface }), className)}
         onPointerDown={handlePointerDown}
@@ -612,7 +621,11 @@ export function GravityField({
         onKeyDown={handleKeyDown}
         {...props}
       >
-        {children}
+        {children != null ? (
+          <div id={`${uid}-overlay`} className="contents">
+            {children}
+          </div>
+        ) : null}
         <div aria-hidden="true" data-slot="gravity-field-glyphs" className="absolute inset-0">
           {glyphs.map((record) => (
             <Glyph key={record.id} record={record} register={register} />

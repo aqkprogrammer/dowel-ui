@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useId,
   useState,
   useSyncExternalStore,
@@ -201,6 +202,22 @@ export function ShortcutRecorder({
   };
 
   const shown = recording ? held : current;
+  const parts =
+    shown && (shown.key || shown.mod || shown.ctrl || shown.alt || shown.shift)
+      ? shortcutParts(shown, platform).filter(Boolean)
+      : null;
+  // The button's name ends with what it shows, so a speech user can say it
+  // (WCAG 2.5.3): the keycaps' own words off a Mac ("Ctrl K"), and spoken
+  // names for the Mac's symbols, which are not words ("Command K").
+  const shownWords =
+    shown && parts
+      ? platform === "mac"
+        ? describeShortcut(shown, platform)
+        : parts.join(" ")
+      : recording
+        ? "Press keys"
+        : "Not set";
+
   const description = recording
     ? "Press the keys you want. Escape cancels, Backspace clears."
     : current
@@ -221,7 +238,7 @@ export function ShortcutRecorder({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          aria-labelledby={`${id}-label`}
+          aria-labelledby={`${id}-label ${id}-value`}
           aria-describedby={`${id}-description`}
           aria-pressed={recording}
           className={cn(
@@ -250,22 +267,24 @@ export function ShortcutRecorder({
           {/* Symbols and key caps are for the eye; the description says the
               same thing in words. */}
           <span aria-hidden="true" className="flex items-center gap-1">
-            {shown && (shown.key || shown.mod || shown.ctrl || shown.alt || shown.shift) ? (
-              shortcutParts(shown, platform)
-                .filter(Boolean)
-                .map((part, index) => (
-                  <kbd
-                    key={index}
-                    className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs"
-                  >
+            {parts ? (
+              parts.map((part, index) => (
+                // A space between caps, or "Ctrl" and "K" read as one word.
+                <Fragment key={index}>
+                  {index > 0 ? " " : null}
+                  <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">
                     {part}
                   </kbd>
-                ))
+                </Fragment>
+              ))
             ) : recording ? (
               <span className="text-xs">Press keys…</span>
             ) : (
               <span className="text-xs text-muted-foreground">Not set</span>
             )}
+          </span>
+          <span id={`${id}-value`} hidden>
+            {shownWords}
           </span>
         </button>
 

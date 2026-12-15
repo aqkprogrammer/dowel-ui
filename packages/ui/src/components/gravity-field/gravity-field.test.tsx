@@ -392,7 +392,8 @@ describe("GravityField", () => {
     expect(ref.current).toBe(field);
     expect(field).toHaveClass("h-96", "rounded-none", "border");
     expect(field).not.toHaveClass("h-72", "rounded-xl");
-    expect(field).toHaveAccessibleName("Letter pit");
+    // Words laid over the field lead its name (WCAG 2.5.3).
+    expect(field).toHaveAccessibleName("Click anywhere Letter pit");
     expect(screen.getByText("Click anywhere")).toBeInTheDocument();
     press(field, 10, 10);
     fireEvent.pointerMove(field, { pointerId: 1 });

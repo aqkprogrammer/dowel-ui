@@ -54,8 +54,8 @@ describe("SelectionList", () => {
     const listbox = screen.getByRole("listbox", { name: "Invite people" });
     expect(listbox).toHaveAttribute("aria-multiselectable", "true");
     expect(options()).toHaveLength(4);
-    expect(options()[0]).toHaveAccessibleName("Nadia Okonkwo");
-    expect(options()[0]).toHaveAccessibleDescription("@nadia");
+    // Named by all it shows, the handle included (WCAG 2.5.3).
+    expect(options()[0]).toHaveAccessibleName("Nadia Okonkwo @nadia");
     expect(options()[3]).not.toHaveAttribute("aria-describedby");
     expect(options().map((option) => option.getAttribute("tabindex"))).toEqual([
       "0",
@@ -63,7 +63,10 @@ describe("SelectionList", () => {
       "-1",
       "-1",
     ]);
-    expect(options()[0]).toHaveTextContent("NO");
+    expect(options()[0]?.querySelector("[data-initials]")).toHaveAttribute(
+      "data-initials",
+      "NO",
+    );
   });
 
   it("defaults the listbox name and accepts aria-labelledby", () => {

@@ -104,7 +104,9 @@ export const PageBackground: Story = {
   args: { preset: "particle-ocean", attach: "viewport" },
   render: (args) => (
     <ShaderBackground {...args}>
-      <header className="sticky top-0 border-b border-white/10 bg-black/30 px-6 py-3 text-sm font-medium text-white backdrop-blur">
+      {/* Dark enough for white text over any scene, a light one included:
+          at 30% it measured 2.1:1 where the page behind is light. */}
+      <header className="sticky top-0 border-b border-white/10 bg-black/60 px-6 py-3 text-sm font-medium text-white backdrop-blur">
         Northwind
       </header>
       <main className="mx-auto flex max-w-2xl flex-col gap-24 px-6 py-24 text-white">

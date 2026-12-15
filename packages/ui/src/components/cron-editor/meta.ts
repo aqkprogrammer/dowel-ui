@@ -14,8 +14,8 @@ export const meta = defineMeta({
     "The expression field is described by one element that holds either the plain-language " +
     "reading or the reason the expression is invalid, so a reader hears the error replace the " +
     "reading rather than both at once; an invalid expression is never applied. The builder's " +
-    "day buttons are a named group of aria-pressed toggles with the full day name as the " +
-    "accessible name, and the last selected day cannot be removed silently — the group says why. " +
+    'day buttons are a named group of aria-pressed toggles named by the day they show ("Mon"), ' +
+    "so a speech user can say it, and the last selected day cannot be removed silently — the group says why. " +
     "Days 29 to 31 say in text that shorter months skip them. Next runs are a list of time " +
     "elements with machine-readable datetimes, headed by the zone they are in, because a time " +
     "with no zone is the classic scheduling mistake. Nothing clock-dependent renders until the " +

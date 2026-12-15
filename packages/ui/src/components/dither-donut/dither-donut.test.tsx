@@ -96,7 +96,7 @@ describe("DitherDonut", () => {
     const readout = () => container.querySelector("[data-slot=dither-donut-readout]");
     expect(readout()).toHaveTextContent("Total100");
 
-    const desktop = screen.getByRole("button", { name: "Desktop: 25 (25%)" });
+    const desktop = screen.getByRole("button", { name: "Desktop: 25, 25%" });
     fireEvent.pointerEnter(desktop);
     expect(desktop).toHaveAttribute("data-active", "true");
     expect(readout()).toHaveTextContent("Desktop2525%");
@@ -219,8 +219,8 @@ describe("DitherDonut", () => {
         formatValue={(value) => `$${String(value)}`}
       />,
     );
-    expect(screen.getByRole("button", { name: "A: $3 (100%)" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "B: $-1 (0%)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "A: $3, 100%" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "B: $-1, 0%" })).toBeInTheDocument();
   });
 
   it("settles and stops drawing under reduced motion", () => {
