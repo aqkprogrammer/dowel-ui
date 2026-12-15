@@ -396,7 +396,9 @@ export function VoiceAssistantBlock({
                     <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
                     {muted ? <path d="M4 4l16 16" /> : null}
                   </Icon>
-                  {muted ? "Muted" : "Mute"}
+                  {/* Always "Mute": the name a voice-control user says has to
+                      be on screen, and aria-pressed already says it is on. */}
+                  Mute
                 </Toggle>
               ) : null}
 

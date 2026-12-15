@@ -165,6 +165,9 @@ describe("VoiceAssistantBlock", () => {
     expect(onMutedChange).toHaveBeenCalledWith(true);
 
     rerender(<VoiceAssistantBlock {...BASE} muted onMutedChange={onMutedChange} />);
+    // The visible text stays inside the accessible name when pressed (WCAG 2.5.3).
+    expect(screen.getByRole("button", { name: "Mute microphone" })).toHaveTextContent("Mute");
+    expect(screen.queryByText("Muted")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Mute microphone" })).toHaveAttribute(
       "aria-pressed",
       "true",
