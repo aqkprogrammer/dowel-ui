@@ -248,6 +248,21 @@ describe("Calendar", () => {
     expect(screen.getByText(/february 2026/i)).toBeInTheDocument();
   });
 
+  it("gives days that show the same number different names", () => {
+    // Two months put more than one "28" on screen. A speech user who says
+    // "28" must be able to pick between them, so each name carries its month.
+    render(<Calendar mode="single" defaultMonth={JANUARY_2026} numberOfMonths={2} />);
+    const names = screen
+      .getAllByRole("button")
+      .filter((button) => button.textContent === "28")
+      .map((button) => button.getAttribute("aria-label"));
+
+    expect(names).toEqual(
+      expect.arrayContaining(["Wednesday, January 28, 2026", "Saturday, February 28, 2026"]),
+    );
+    expect(new Set(names).size).toBe(names.length);
+  });
+
   it("merges a consumer className", () => {
     const { container } = render(
       <Calendar mode="single" defaultMonth={JANUARY_2026} className="p-6" />,
